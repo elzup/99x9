@@ -1,0 +1,10 @@
+.rw-r--r--  61k hiro 2025-09-13 23:35 tts/12x2_024.aiff
+.rw-r--r--  86k hiro 2025-09-13 23:35 tts/12x3_036.aiff
+.rw-r--r--  74k hiro 2025-09-13 23:35 tts/12x4_048.aiff
+.rw-r--r--  56k hiro 2025-09-13 23:35 tts/12x5_060.aiff
+.rw-r--r--  68k hiro 2025-09-13 23:35 tts/12x6_072.aiff
+.rw-r--r--  76k hiro 2025-09-13 23:35 tts/12x7_084.aiff
+.rw-r--r--  84k hiro 2025-09-13 23:35 tts/12x8_096.aiff
+.rw-r--r--  69k hiro 2025-09-13 23:35 tts/12x9_108.aiff
+.rw-r--r--  78k hiro 2025-09-13 23:35 tts/13x2_026.aiff
+.rw-r--r--  82k hiro 2025-09-13 23:35 tts/13x3_039.aiff

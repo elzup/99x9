@@ -1,2 +1,3 @@
 tts/*
-!tts/.gitkeep
+output/*
+!*/.gitkeep
