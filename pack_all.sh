@@ -2,6 +2,7 @@
 # pack_all.sh
 outdir=output
 mkdir -p "$outdir"
+pad=1.0
 out=$outdir/all_groups.aiff
 files=()
 for group in {12..99}; do
@@ -14,6 +15,6 @@ if [ ${#files[@]} -eq 0 ]; then
   echo "No files found."
   exit 1
 fi
-sox "${files[@]}" "$out" pad 0 0.5
+sox "${files[@]}" "$out" pad 0 "$pad"
 
 echo "Created: $out"

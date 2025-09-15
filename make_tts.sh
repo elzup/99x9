@@ -2,7 +2,7 @@
 # ファイル名: make_tts.sh
 VOICE=${VOICE:-Kyoko}   # 日本語女性: Kyoko / 男性: Otoya
 OUTDIR=tts
-CSV="888_readings-next.csv"
+CSV="888_readings.csv"
 
 mkdir -p "$OUTDIR"
 # 先頭行(ヘッダ)はスキップ
