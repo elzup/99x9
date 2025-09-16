@@ -52,6 +52,7 @@ function cAbbrev(n) {
 
 const lines = ['a,b,c,left,right']
 for (let a = 12; a <= 99; a++) {
+  if (a % 10 === 0) continue
   for (let b = 2; b <= 9; b++) {
     const c = a * b
     const left = abAbbrev(a) + abAbbrev(b)
