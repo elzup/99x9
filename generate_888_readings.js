@@ -8,6 +8,12 @@ const fs = require('fs')
 // 42,9,378,しにく,さんななはち
 //
 // v3 共通 999 頻度
+// 42,9,378,しふき,みなば
+
+const CHAR6_NORMALIZE = true // 1: 6文字に正規化する / 0: そのまま
+// len(a) + len(b) = always 3
+// len(c) == 3: c
+// len(c) <= 2: "が" + c
 
 // a,b の前半三文字（い、に、さ、し、ご、ろ、な、は、く）
 const abRead = {
@@ -44,10 +50,13 @@ function abAbbrev(n) {
     .join('')
 }
 function cAbbrev(n) {
-  return String(n)
-    .split('')
-    .map((d) => cRead[d])
-    .join('')
+  const padGa = (s) => (s.length === 2 ? 'が' + s : s)
+  return padGa(
+    String(n)
+      .split('')
+      .map((d) => cRead[d])
+      .join('')
+  )
 }
 
 const lines = ['a,b,c,left,right']
