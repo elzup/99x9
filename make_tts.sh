@@ -6,9 +6,9 @@ CSV="888_readings.csv"
 
 mkdir -p "$OUTDIR"
 # 先頭行(ヘッダ)はスキップ
-tail -n +2 "$CSV" | while IFS=, read -r a b res a_abbrev b_full res_full spoken; do
+tail -n +2 "$CSV" | while IFS=, read -r a b c ab_abbrev c_abbrev spoken; do
   # 出力ファイル名例: 12x2_024.aiff
-  fname=$(printf "%02dx%d_%03d.aiff" "$a" "$b" "$res")
+  fname=$(printf "%02dx%d_%03d.aiff" "$a" "$b" "$c")
   say -v "$VOICE" -o "$OUTDIR/$fname" "$spoken"
   echo "generated: $OUTDIR/$fname"
 done

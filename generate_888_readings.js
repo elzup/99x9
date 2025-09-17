@@ -8,8 +8,8 @@ const fs = require('fs')
 // 42,9,378,しにく,さんななはち
 //
 // v3 共通 999 頻度
-// 42,9,378,しふき,,みなば
-// 43,2,86,しみふ,が,ばろ
+// 42,9,378,しふき,みなば,しふきみなば
+// 43,2,86,しみふ,ばろ,しみふがばろ
 
 const CHAR6_NORMALIZE = true // 1: 6文字に正規化する / 0: そのまま
 // len(a) + len(b) = always 3
@@ -60,15 +60,17 @@ function cAbbrev(n) {
 // a,b,c,left,mid,right
 // 12,9,108,いふき,,いんば
 // 12,2,24,いふふ,が,ふし
-const lines = ['a,b,c,left,mid,right']
+
+const lines = ['a,b,c,ab_abbrev,c_abbrev,spoken']
 for (let a = 12; a <= 99; a++) {
   if (a % 10 === 0) continue
   for (let b = 2; b <= 9; b++) {
     const c = a * b
     const left = abAbbrev(a) + abAbbrev(b)
     const right = cAbbrev(c)
-    const mid = c >= 100 ? '' : 'が'
-    lines.push(`${a},${b},${c},${left},${mid},${right}`)
+    const mid = CHAR6_NORMALIZE && c >= 100 ? '' : 'が'
+    const spoken = `${left}${mid}${right}`
+    lines.push(`${a},${b},${c},${left},${right},${spoken}`)
   }
 }
 
