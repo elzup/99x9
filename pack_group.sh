@@ -6,6 +6,8 @@ mkdir -p "$outdir"
 pad=1.0
 
 for group in {12..99}; do
+  # skip group % 10 == 0
+  if [ $((group % 10)) -eq 0 ]; then
   files=(tts/${group}x*_*.aiff)
   # tts/.gitkeep だけの場合はスキップ
   if [ "${files[0]}" = "tts/.gitkeep" ] || [ ! -e "${files[0]}" ]; then
